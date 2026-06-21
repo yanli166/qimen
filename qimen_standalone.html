@@ -6,44 +6,131 @@
   <title>奇门遁甲排盘系统</title>
   <style>
     :root {
-      --bg: #f7f5f0;
-      --card: #ffffff;
-      --text: #333333;
-      --muted: #666666;
-      --accent: #8b4513;
-      --accent-light: #d4a574;
-      --ji: #c0392b;
-      --xiong: #e74c3c;
-      --border: #e0d8cc;
-      --shadow: rgba(0,0,0,0.08);
+      --ink: #1a1a1a;
+      --ink-light: #3a3a3a;
+      --vermilion: #8B1A1A;
+      --vermilion-dark: #6B1414;
+      --vermilion-light: #C0392B;
+      --gold: #B8860B;
+      --gold-light: #D4AF37;
+      --gold-pale: #E8D9A0;
+      --cyan: #2F4F4F;
+      --cyan-light: #4A7070;
+      --jade: #355E3B;
+      --paper: #F5E6D3;
+      --paper-light: #FAF3E3;
+      --paper-dark: #E8D5BC;
+      --text: #2c2416;
+      --muted: #6b5d4f;
+      --border: #C9A227;
+      --border-light: #D4AF37;
+      --shadow: rgba(60, 40, 10, 0.15);
+      --ji: #2d6a4f;
+      --xiong: #8B1A1A;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
+      font-family: "STKaiti", "KaiTi", "楷体", "STSong", "SimSun", "宋体", "Songti SC", serif;
+      background:
+        radial-gradient(ellipse at top, rgba(212, 175, 55, 0.08), transparent 60%),
+        radial-gradient(ellipse at bottom, rgba(139, 26, 26, 0.05), transparent 60%),
+        linear-gradient(180deg, #F5E6D3 0%, #EFE0C9 100%);
+      background-attachment: fixed;
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.7;
       padding: 1rem;
+      min-height: 100vh;
     }
-    .container { max-width: 960px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 1.5rem; }
-    header h1 { font-size: 1.75rem; color: var(--accent); letter-spacing: 2px; }
-    header p { color: var(--muted); font-size: 0.875rem; margin-top: 0.25rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    /* ===== Header ===== */
+    header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      padding: 1.5rem 1rem 1rem;
+      position: relative;
+    }
+    header::before, header::after {
+      content: '☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷';
+      display: block;
+      font-size: 0.9rem;
+      color: var(--gold);
+      letter-spacing: 0.8rem;
+      opacity: 0.6;
+      margin-bottom: 0.5rem;
+    }
+    header::after {
+      content: '乾 兑 离 震 巽 坎 艮 坤';
+      font-size: 0.75rem;
+      letter-spacing: 0.6rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+    }
+    header h1 {
+      font-size: 2.2rem;
+      color: var(--vermilion);
+      letter-spacing: 0.5rem;
+      font-weight: bold;
+      text-shadow: 1px 1px 0 var(--gold-pale), 2px 2px 4px rgba(139, 26, 26, 0.2);
+      padding: 0.3rem 0;
+    }
+    header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+      letter-spacing: 0.15rem;
+    }
+
+    /* ===== Panel ===== */
     .panel {
-      background: var(--card);
-      border-radius: 12px;
-      box-shadow: 0 2px 8px var(--shadow);
-      margin-bottom: 1rem;
+      background:
+        linear-gradient(135deg, rgba(255,253,245,0.95), rgba(250,243,227,0.95));
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      box-shadow:
+        0 2px 12px var(--shadow),
+        inset 0 1px 0 rgba(255,255,255,0.5);
+      margin-bottom: 1.2rem;
       overflow: hidden;
+      position: relative;
+    }
+    .panel::before {
+      content: '';
+      position: absolute;
+      top: 3px; left: 3px; right: 3px; bottom: 3px;
+      border: 1px solid rgba(201, 162, 39, 0.3);
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 0;
     }
     .panel-header {
-      background: linear-gradient(90deg, var(--accent), var(--accent-light));
-      color: #fff;
-      padding: 0.75rem 1rem;
-      font-weight: 600;
-      font-size: 0.95rem;
+      background:
+        linear-gradient(90deg, var(--vermilion-dark) 0%, var(--vermilion) 50%, var(--vermilion-dark) 100%);
+      color: var(--gold-pale);
+      padding: 0.7rem 1.2rem;
+      font-weight: bold;
+      font-size: 1rem;
+      letter-spacing: 0.2rem;
+      position: relative;
+      border-bottom: 2px solid var(--gold);
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
     }
-    .panel-body { padding: 1rem; }
+    .panel-header::before {
+      content: '◆';
+      margin-right: 0.5rem;
+      color: var(--gold-light);
+      font-size: 0.7rem;
+    }
+    .panel-header::after {
+      content: '◆';
+      margin-left: 0.5rem;
+      color: var(--gold-light);
+      font-size: 0.7rem;
+      float: right;
+    }
+    .panel-body { padding: 1.1rem; position: relative; z-index: 1; }
+
+    /* ===== Form ===== */
     .form-row {
       display: flex;
       flex-wrap: wrap;
@@ -53,187 +140,650 @@
     .field {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
-      min-width: 140px;
+      gap: 0.3rem;
+      min-width: 150px;
       flex: 1;
     }
-    .field label { font-size: 0.8rem; color: var(--muted); }
+    .field label {
+      font-size: 0.85rem;
+      color: var(--vermilion);
+      font-weight: bold;
+      letter-spacing: 0.1rem;
+    }
     .field input, .field select {
       padding: 0.55rem 0.75rem;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 3px;
       font-size: 0.95rem;
-      background: #fff;
+      background: #fffdf8;
+      font-family: inherit;
+      color: var(--text);
     }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--vermilion);
+      box-shadow: 0 0 0 2px rgba(139, 26, 26, 0.1);
+    }
+
+    /* ===== Buttons ===== */
     .btn {
-      padding: 0.6rem 1.5rem;
-      border: none;
-      border-radius: 6px;
-      background: var(--accent);
-      color: #fff;
+      padding: 0.6rem 1.8rem;
+      border: 1px solid var(--vermilion-dark);
+      border-radius: 3px;
+      background: linear-gradient(180deg, var(--vermilion-light), var(--vermilion));
+      color: var(--gold-pale);
       font-size: 0.95rem;
       cursor: pointer;
-      transition: background 0.2s;
+      font-family: inherit;
+      font-weight: bold;
+      letter-spacing: 0.15rem;
+      transition: all 0.2s;
+      text-shadow: 1px 1px 1px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 4px rgba(139, 26, 26, 0.3);
     }
-    .btn:hover { background: #6d360f; }
-    .btn-secondary { background: var(--muted); }
+    .btn:hover {
+      background: linear-gradient(180deg, var(--vermilion), var(--vermilion-dark));
+      box-shadow: 0 3px 8px rgba(139, 26, 26, 0.4);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-secondary {
+      background: linear-gradient(180deg, var(--cyan-light), var(--cyan));
+      border-color: var(--cyan);
+    }
+    .btn-secondary:hover {
+      background: linear-gradient(180deg, var(--cyan), #1a3a3a);
+    }
+    .btn-export {
+      background: linear-gradient(180deg, var(--gold-light), var(--gold));
+      border-color: var(--gold);
+      color: var(--ink);
+      text-shadow: none;
+    }
+    .btn-export:hover {
+      background: linear-gradient(180deg, var(--gold), #8B6914);
+    }
+
+    /* ===== Info Grid ===== */
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.7rem;
     }
     .info-item {
-      background: #faf8f4;
+      background:
+        linear-gradient(135deg, #fffdf8, #f9f1de);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-left: 3px solid var(--vermilion);
+      border-radius: 3px;
       padding: 0.6rem 0.75rem;
       text-align: center;
+      transition: transform 0.15s;
     }
-    .info-item .key { font-size: 0.75rem; color: var(--muted); }
-    .info-item .val { font-size: 1rem; font-weight: 600; color: var(--accent); }
+    .info-item:hover { transform: translateY(-2px); }
+    .info-item .key {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.1rem;
+    }
+    .info-item .val {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--vermilion);
+      margin-top: 0.15rem;
+    }
+
+    /* ===== Palace Grid (九宫盘局) ===== */
     .palace-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      max-width: 420px;
+      gap: 4px;
+      max-width: 480px;
       margin: 0 auto;
+      padding: 12px;
+      background:
+        radial-gradient(circle at center, rgba(212, 175, 55, 0.15), transparent 70%),
+        linear-gradient(135deg, #2c2416, #1a1a1a);
+      border: 3px double var(--gold);
+      border-radius: 6px;
+      box-shadow:
+        0 0 0 1px var(--vermilion),
+        0 4px 20px rgba(0,0,0,0.3),
+        inset 0 0 30px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .palace-grid::before {
+      content: '☰☱☲☳☴☵☶☷';
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.5rem;
+      opacity: 0.7;
     }
     .palace {
       aspect-ratio: 1;
-      background: #faf8f4;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      padding: 0.4rem;
+      background:
+        linear-gradient(135deg, #fffdf8, #f5ead0);
+      border: 1.5px solid var(--gold);
+      border-radius: 3px;
+      padding: 0.35rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       font-size: 0.8rem;
       position: relative;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text);
     }
-    .palace.center { border-color: var(--accent-light); background: #fff8ee; }
-    .palace.zhi-fu { border-color: #c0392b; box-shadow: inset 0 0 0 1px #c0392b; }
-    .palace.zhi-shi { border-color: #2980b9; box-shadow: inset 0 0 0 1px #2980b9; }
-    .palace.kong-wang { background: #fff0f0; }
+    .palace:hover {
+      background: linear-gradient(135deg, #fff8e8, #f0d8a8);
+      box-shadow: 0 0 8px var(--gold-light);
+      transform: scale(1.03);
+      z-index: 2;
+    }
+    .palace.center {
+      border-color: var(--vermilion);
+      border-width: 2px;
+      background:
+        radial-gradient(circle, #fff5e0, #f0d8a8);
+    }
+    .palace.center::after {
+      content: '☯';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2rem;
+      color: var(--vermilion);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    .palace.zhi-fu {
+      border-color: var(--vermilion);
+      box-shadow: inset 0 0 0 1px var(--vermilion), 0 0 6px rgba(139, 26, 26, 0.3);
+    }
+    .palace.zhi-shi {
+      border-color: var(--cyan);
+      box-shadow: inset 0 0 0 1px var(--cyan), 0 0 6px rgba(47, 79, 79, 0.3);
+    }
+    .palace.kong-wang {
+      background:
+        repeating-linear-gradient(45deg, #f0e0d0, #f0e0d0 4px, #e8d5bc 4px, #e8d5bc 8px);
+      opacity: 0.85;
+    }
     .palace.ma-xing::after {
       content: '马';
       position: absolute;
       top: 2px;
       right: 2px;
       font-size: 0.65rem;
-      color: #e74c3c;
-      background: #fff;
-      padding: 0 3px;
-      border-radius: 3px;
-      border: 1px solid #e74c3c;
+      color: var(--paper-light);
+      background: var(--vermilion);
+      padding: 1px 4px;
+      border-radius: 2px;
+      font-weight: bold;
     }
     .palace-header {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       color: var(--muted);
       font-size: 0.7rem;
+      border-bottom: 1px solid rgba(201, 162, 39, 0.3);
+      padding-bottom: 2px;
+    }
+    .palace-header .bagua {
+      color: var(--vermilion);
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .palace-header .badges {
+      color: var(--vermilion);
+      font-size: 0.6rem;
     }
     .palace-main {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.15rem;
+      gap: 0.1rem;
+      flex: 1;
+      justify-content: center;
     }
-    .palace-main .shen { color: #c0392b; font-weight: 600; }
-    .palace-main .star { color: #2980b9; font-weight: 600; }
-    .palace-main .door { color: #27ae60; font-weight: 600; }
-    .palace-main .gan { color: #8e44ad; }
-    .palace-main .di { color: #d35400; }
-    .palace-footer { font-size: 0.7rem; color: var(--muted); text-align: center; }
+    .palace-main .shen { color: var(--vermilion); font-weight: bold; font-size: 0.82rem; }
+    .palace-main .star { color: var(--cyan); font-weight: bold; font-size: 0.82rem; }
+    .palace-main .door { color: var(--jade); font-weight: bold; font-size: 0.82rem; }
+    .palace-main .gan { color: #6B3FA0; font-size: 0.78rem; }
+    .palace-main .di { color: #B8651C; font-size: 0.78rem; }
+    .palace-footer {
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid rgba(201, 162, 39, 0.3);
+      padding-top: 2px;
+    }
+
+    /* ===== Pattern List ===== */
+    .pattern-section-title {
+      font-size: 0.95rem;
+      color: var(--vermilion);
+      font-weight: bold;
+      margin: 0.8rem 0 0.5rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px dashed var(--border);
+      letter-spacing: 0.1rem;
+    }
+    .pattern-section-title.ji { color: var(--jade); }
+    .pattern-section-title.xiong { color: var(--vermilion); }
+    .pattern-section-title::before {
+      margin-right: 0.4rem;
+    }
+    .pattern-section-title.ji::before { content: '✦'; color: var(--jade); }
+    .pattern-section-title.xiong::before { content: '✧'; color: var(--vermilion); }
     .pattern-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 0.7rem;
     }
     .pattern-card {
-      background: #faf8f4;
-      border-left: 4px solid var(--accent-light);
-      border-radius: 6px;
-      padding: 0.75rem;
+      background:
+        linear-gradient(135deg, #fffdf8, #f9f1de);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 3px;
+      padding: 0.7rem 0.8rem;
+      transition: transform 0.15s;
     }
+    .pattern-card:hover { transform: translateY(-2px); box-shadow: 0 3px 8px var(--shadow); }
     .pattern-card.xiong { border-left-color: var(--xiong); }
-    .pattern-card.ji { border-left-color: #27ae60; }
-    .pattern-title { font-weight: 600; font-size: 0.9rem; }
-    .pattern-meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.25rem; }
-    .pattern-text { font-size: 0.85rem; color: var(--text); }
-    .pattern-fun { font-size: 0.8rem; color: var(--accent); margin-top: 0.35rem; }
-    .tip-list { display: flex; flex-direction: column; gap: 0.6rem; }
-    .tip-card {
-      background: #faf8f4;
-      border-radius: 6px;
-      padding: 0.75rem;
-      border-left: 4px solid var(--accent);
+    .pattern-card.ji { border-left-color: var(--jade); }
+    .pattern-title {
+      font-weight: bold;
+      font-size: 0.95rem;
+      color: var(--ink);
+      letter-spacing: 0.05rem;
     }
-    .tip-label { font-weight: 600; font-size: 0.85rem; }
-    .tip-gong { font-size: 0.75rem; color: var(--muted); }
-    .tip-content { font-size: 0.85rem; color: var(--text); margin-top: 0.2rem; }
-    .tip-fun { font-size: 0.8rem; color: var(--accent); margin-top: 0.3rem; }
-    .section-title { font-weight: 600; color: var(--accent); margin: 1rem 0 0.5rem; font-size: 0.95rem; }
-    .empty { color: var(--muted); text-align: center; padding: 2rem; }
+    .pattern-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin: 0.15rem 0;
+    }
+    .pattern-text {
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-top: 0.2rem;
+    }
+    .pattern-fun {
+      font-size: 0.8rem;
+      color: var(--vermilion);
+      margin-top: 0.35rem;
+      font-style: italic;
+      padding-top: 0.3rem;
+      border-top: 1px dashed rgba(201, 162, 39, 0.3);
+    }
+
+    /* ===== Tip List (用神提示) ===== */
+    .tip-list { display: flex; flex-direction: column; gap: 0.7rem; }
+    .tip-card {
+      background:
+        linear-gradient(135deg, #fffdf8, #f9f1de);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--vermilion);
+      border-radius: 3px;
+      padding: 0.75rem 0.85rem;
+      transition: transform 0.15s;
+    }
+    .tip-card:hover { transform: translateX(3px); }
+    .tip-label {
+      font-weight: bold;
+      font-size: 0.95rem;
+      color: var(--vermilion);
+      letter-spacing: 0.05rem;
+    }
+    .tip-gong {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-left: 0.5rem;
+      padding: 1px 6px;
+      background: var(--paper-dark);
+      border-radius: 2px;
+    }
+    .tip-content {
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-top: 0.25rem;
+    }
+    .tip-fun {
+      font-size: 0.82rem;
+      color: var(--vermilion);
+      margin-top: 0.3rem;
+      font-style: italic;
+    }
+    .tip-detail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed rgba(201, 162, 39, 0.3);
+    }
+    .tip-detail-card {
+      background: linear-gradient(135deg, #f9f1de, #f0e0c0);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.75rem;
+      min-width: 100px;
+      flex: 1;
+      max-width: 200px;
+    }
+    .tip-detail-card .td-name {
+      font-weight: bold;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .tip-detail-card .td-name .td-tag {
+      font-size: 0.6rem;
+      padding: 0 4px;
+      border-radius: 2px;
+      color: #fff;
+    }
+    .tip-detail-card.star .td-name { color: var(--cyan); }
+    .tip-detail-card.star .td-name .td-tag { background: var(--cyan); }
+    .tip-detail-card.men .td-name { color: var(--jade); }
+    .tip-detail-card.men .td-name .td-tag { background: var(--jade); }
+    .tip-detail-card.shen .td-name { color: var(--vermilion); }
+    .tip-detail-card.shen .td-name .td-tag { background: var(--vermilion); }
+    .tip-detail-card .td-meaning {
+      color: var(--muted);
+      font-size: 0.72rem;
+      margin-top: 0.15rem;
+    }
+    .tip-detail-card .td-fun {
+      color: var(--vermilion);
+      font-size: 0.7rem;
+      margin-top: 0.1rem;
+      font-style: italic;
+    }
+
+    /* ===== Section Title ===== */
+    .section-title {
+      font-weight: bold;
+      color: var(--vermilion);
+      margin: 1rem 0 0.5rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.1rem;
+    }
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 2rem;
+      font-style: italic;
+    }
     .hidden { display: none; }
+
+    /* ===== Tabs ===== */
     .tab-bar {
       display: flex;
-      gap: 0.5rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 0.75rem;
+      gap: 0.3rem;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 1rem;
       flex-wrap: wrap;
+      padding: 0 0.3rem;
     }
     .tab {
-      padding: 0.5rem 0.9rem;
+      padding: 0.5rem 1rem;
       cursor: pointer;
-      border-bottom: 2px solid transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 3px 3px 0 0;
       font-size: 0.85rem;
       color: var(--muted);
+      transition: all 0.2s;
+      font-family: inherit;
+      letter-spacing: 0.05rem;
     }
-    .tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+    .tab:hover {
+      color: var(--vermilion);
+      background: rgba(212, 175, 55, 0.1);
+    }
+    .tab.active {
+      color: var(--gold-pale);
+      background: linear-gradient(180deg, var(--vermilion), var(--vermilion-dark));
+      border-color: var(--gold);
+      font-weight: bold;
+      text-shadow: 1px 1px 1px rgba(0,0,0,0.2);
+    }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
+
+    /* ===== Meaning Grid ===== */
     .meaning-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 0.6rem;
     }
     .meaning-card {
-      background: #faf8f4;
-      border-radius: 6px;
-      padding: 0.6rem;
+      background:
+        linear-gradient(135deg, #fffdf8, #f9f1de);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 0.65rem 0.7rem;
       font-size: 0.85rem;
+      transition: transform 0.15s;
     }
-    .meaning-name { font-weight: 600; color: var(--accent); }
-    .meaning-text { color: var(--muted); font-size: 0.8rem; }
+    .meaning-card:hover { transform: translateY(-2px); box-shadow: 0 3px 6px var(--shadow); }
+    .meaning-name {
+      font-weight: bold;
+      color: var(--vermilion);
+      font-size: 0.95rem;
+      letter-spacing: 0.05rem;
+    }
+    .meaning-text {
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-top: 0.15rem;
+    }
+
+    /* ===== Badges ===== */
     .badge {
       display: inline-block;
-      font-size: 0.7rem;
-      padding: 0.1rem 0.35rem;
-      border-radius: 4px;
+      font-size: 0.68rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: 2px;
       margin-left: 0.3rem;
+      font-weight: bold;
     }
-    .badge-ji { background: #d4edda; color: #155724; }
-    .badge-xiong { background: #f8d7da; color: #721c24; }
-    .badge-ping { background: #fff3cd; color: #856404; }
+    .badge-ji { background: rgba(45, 106, 79, 0.15); color: var(--jade); border: 1px solid var(--jade); }
+    .badge-xiong { background: rgba(139, 26, 26, 0.15); color: var(--xiong); border: 1px solid var(--xiong); }
+    .badge-ping { background: rgba(184, 134, 11, 0.15); color: var(--gold); border: 1px solid var(--gold); }
+
+    /* ===== Opening Text ===== */
     .opening {
-      background: #fff8ee;
-      border: 1px dashed var(--accent-light);
-      border-radius: 8px;
-      padding: 0.75rem;
-      margin-bottom: 1rem;
-      font-size: 0.9rem;
-      color: var(--accent);
+      background:
+        linear-gradient(135deg, #fff8e8, #f5ead0);
+      border: 1px solid var(--gold);
+      border-left: 4px solid var(--vermilion);
+      border-radius: 3px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      color: var(--ink);
+      text-align: center;
+      letter-spacing: 0.15rem;
+      line-height: 2;
+      position: relative;
     }
+    .opening::before {
+      content: '❀';
+      display: block;
+      color: var(--vermilion);
+      font-size: 0.8rem;
+      margin-bottom: 0.3rem;
+      opacity: 0.6;
+    }
+
+    /* ===== Stats ===== */
     .stats {
       display: flex;
-      gap: 1rem;
+      gap: 1.5rem;
       justify-content: center;
-      font-size: 0.85rem;
-      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      margin-top: 0.8rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--border);
     }
-    .stat-item { font-weight: 600; }
-    .stat-ji { color: #27ae60; }
-    .stat-xiong { color: #e74c3c; }
+    .stat-item {
+      font-weight: bold;
+      padding: 0.2rem 0.8rem;
+      border-radius: 3px;
+      letter-spacing: 0.1rem;
+    }
+    .stat-ji {
+      color: var(--paper-light);
+      background: linear-gradient(180deg, var(--jade), #1a4a2a);
+    }
+    .stat-xiong {
+      color: var(--paper-light);
+      background: linear-gradient(180deg, var(--vermilion), var(--vermilion-dark));
+    }
+
+    /* ===== Modal (宫位详情) ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(20, 15, 5, 0.7);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      backdrop-filter: blur(2px);
+    }
+    .modal-overlay.active { display: flex; }
+    .modal {
+      background:
+        linear-gradient(135deg, #fffdf8, #f5ead0);
+      border: 3px double var(--gold);
+      border-radius: 6px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .modal::before {
+      content: '';
+      position: absolute;
+      top: 4px; left: 4px; right: 4px; bottom: 4px;
+      border: 1px solid rgba(139, 26, 26, 0.2);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+    .modal-header {
+      background:
+        linear-gradient(90deg, var(--vermilion-dark), var(--vermilion), var(--vermilion-dark));
+      color: var(--gold-pale);
+      padding: 0.8rem 1.2rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      letter-spacing: 0.2rem;
+      text-align: center;
+      border-bottom: 2px solid var(--gold);
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      right: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 1.3rem;
+      color: var(--gold-pale);
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .modal-close:hover { opacity: 1; }
+    .modal-body { padding: 1rem 1.2rem; position: relative; }
+    .modal-section {
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px dashed rgba(201, 162, 39, 0.3);
+    }
+    .modal-section:last-child { border-bottom: none; }
+    .modal-section-title {
+      font-weight: bold;
+      color: var(--vermilion);
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.1rem;
+    }
+    .modal-section-title::before {
+      content: '▸';
+      margin-right: 0.3rem;
+      color: var(--gold);
+    }
+    .modal-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      font-size: 0.85rem;
+    }
+    .modal-row .label { color: var(--muted); min-width: 60px; }
+    .modal-row .value { color: var(--text); font-weight: bold; }
+    .modal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.3rem;
+    }
+    .modal-badge {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 2px;
+      font-weight: bold;
+    }
+    .modal-badge.zhi-fu { background: var(--vermilion); color: var(--gold-pale); }
+    .modal-badge.zhi-shi { background: var(--cyan); color: var(--gold-pale); }
+    .modal-badge.kong-wang { background: var(--muted); color: var(--paper-light); }
+    .modal-badge.ma-xing { background: var(--gold); color: var(--ink); }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 640px) {
+      body { padding: 0.5rem; }
+      header h1 { font-size: 1.6rem; letter-spacing: 0.3rem; }
+      header::before { font-size: 0.75rem; letter-spacing: 0.4rem; }
+      .panel-header { font-size: 0.9rem; padding: 0.6rem 0.8rem; }
+      .panel-body { padding: 0.8rem; }
+      .form-row { flex-direction: column; align-items: stretch; }
+      .field { min-width: 100%; }
+      .palace-grid { max-width: 100%; padding: 8px; }
+      .palace { font-size: 0.7rem; padding: 0.25rem; }
+      .palace-main .shen, .palace-main .star, .palace-main .door { font-size: 0.72rem; }
+      .palace-main .gan, .palace-main .di { font-size: 0.68rem; }
+      .palace-header { font-size: 0.6rem; }
+      .palace-footer { font-size: 0.55rem; }
+      .info-grid { grid-template-columns: repeat(2, 1fr); }
+      .pattern-list { grid-template-columns: 1fr; }
+      .meaning-grid { grid-template-columns: 1fr; }
+      .tab { padding: 0.4rem 0.6rem; font-size: 0.78rem; }
+      .tip-detail-card { max-width: 100%; }
+    }
+
+    /* ===== Print ===== */
+    @media print {
+      body { background: white; padding: 0; }
+      .panel { box-shadow: none; page-break-inside: avoid; }
+      .palace-grid { box-shadow: none; }
+      .btn, .btn-secondary, .btn-export { display: none; }
+      .modal-overlay { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -281,6 +831,7 @@
           </div>
           <button class="btn" onclick="generate()">起盘</button>
           <button class="btn btn-secondary" onclick="setNow()">当前时间</button>
+          <button class="btn btn-export" onclick="window.print()">导出打印</button>
         </div>
       </div>
     </div>
@@ -298,6 +849,9 @@
         <div class="panel-header">九宫盘局</div>
         <div class="panel-body">
           <div class="palace-grid" id="palaceGrid"></div>
+          <div style="text-align:center; margin-top:0.8rem; font-size:0.78rem; color:var(--muted); letter-spacing:0.1rem;">
+            ☞ 点击任意宫位查看详细信息
+          </div>
         </div>
       </div>
 
@@ -326,14 +880,14 @@
         <div class="panel-header">象意与克应</div>
         <div class="panel-body">
           <div class="tab-bar">
-            <div class="tab active" onclick="switchTab('tab-xing')">九星象意</div>
-            <div class="tab" onclick="switchTab('tab-men')">八门象意</div>
-            <div class="tab" onclick="switchTab('tab-shen')">八神象意</div>
-            <div class="tab" onclick="switchTab('tab-ganying')">十干克应</div>
-            <div class="tab" onclick="switchTab('tab-xingmen')">星门克应</div>
-            <div class="tab" onclick="switchTab('tab-menying')">八门克应</div>
-            <div class="tab" onclick="switchTab('tab-sanqi')">三奇到宫</div>
-            <div class="tab" onclick="switchTab('tab-gong')">宫位对应</div>
+            <div class="tab active" onclick="switchTab('tab-xing', this)">九星象意</div>
+            <div class="tab" onclick="switchTab('tab-men', this)">八门象意</div>
+            <div class="tab" onclick="switchTab('tab-shen', this)">八神象意</div>
+            <div class="tab" onclick="switchTab('tab-ganying', this)">十干克应</div>
+            <div class="tab" onclick="switchTab('tab-xingmen', this)">星门克应</div>
+            <div class="tab" onclick="switchTab('tab-menying', this)">八门克应</div>
+            <div class="tab" onclick="switchTab('tab-sanqi', this)">三奇到宫</div>
+            <div class="tab" onclick="switchTab('tab-gong', this)">宫位对应</div>
           </div>
           <div id="tab-xing" class="tab-content active">
             <div id="xingMeanings" class="meaning-grid"></div>
@@ -364,6 +918,17 @@
     </div>
   </div>
 
+  <!-- 宫位详情模态框 -->
+  <div class="modal-overlay" id="palaceModal" onclick="closePalaceModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <span id="modalTitle">宫位详情</span>
+        <span class="modal-close" onclick="closePalaceModal()">✕</span>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
   <script>
   /* lunar-javascript@1.7.7 inlined for offline use */
 /**
@@ -385,6 +950,9 @@
     const GONG_WX = {1:'水', 2:'土', 3:'木', 4:'木', 5:'土', 6:'金', 7:'金', 8:'土', 9:'火'};
     const GONG_NAME = {1:'坎', 2:'坤', 3:'震', 4:'巽', 5:'中', 6:'乾', 7:'兑', 8:'艮', 9:'离'};
     const GONG_DZ = {1:'子', 2:'未申', 3:'卯', 4:'辰巳', 5:'', 6:'戌亥', 7:'酉', 8:'丑寅', 9:'午'};
+
+    // 八卦符号
+    const BAGUA_SYMBOL = {1:'☵', 2:'☷', 3:'☳', 4:'☴', 5:'☯', 6:'☰', 7:'☱', 8:'☶', 9:'☲'};
 
     // 九星本宫（洛书九宫顺序索引 0-8）
     const XING_BEN_GONG = {
@@ -2011,7 +2579,10 @@
     }
 
     // ===================== 渲染 =====================
+    let currentResult = null; // 保存当前排盘结果供模态框使用
+
     function renderResult(res) {
+      currentResult = res;
       document.getElementById('resultArea').classList.remove('hidden');
       const meta = res.meta;
       const infoGrid = document.getElementById('infoGrid');
@@ -2028,8 +2599,8 @@
       `;
 
       document.getElementById('statsRow').innerHTML = `
-        <span class="stat-item stat-ji">吉格 ${res.stats.ji}</span>
-        <span class="stat-item stat-xiong">凶格 ${res.stats.xiong}</span>
+        <span class="stat-item stat-ji">✦ 吉格 ${res.stats.ji}</span>
+        <span class="stat-item stat-xiong">✧ 凶格 ${res.stats.xiong}</span>
       `;
 
       const grid = document.getElementById('palaceGrid');
@@ -2051,10 +2622,10 @@
         if (p.isMaXing) badges.push('马星');
         if (p.isTianQin) badges.push('天禽寄');
         grid.innerHTML += `
-          <div class="${cls.join(' ')}" data-gong="${g}">
+          <div class="${cls.join(' ')}" data-gong="${g}" onclick="showPalaceDetail(${g})">
             <div class="palace-header">
-              <span>${PALACE_DIRS[idx]}${g}宫</span>
-              <span>${badges.join(' ')}</span>
+              <span class="bagua">${BAGUA_SYMBOL[g]} ${PALACE_DIRS[idx]}${g}宫</span>
+              <span class="badges">${badges.join(' ')}</span>
             </div>
             <div class="palace-main">
               <div class="shen">${p.baShen}</div>
@@ -2070,30 +2641,195 @@
 
       document.getElementById('openingText').textContent = res.opening;
 
+      // 格局汇总：按吉格/凶格分组
       const plist = document.getElementById('patternList');
       if (res.patterns.length === 0) {
         plist.innerHTML = '<div class="empty">本局未识别出特殊格局</div>';
       } else {
-        plist.innerHTML = res.patterns.map(p => `
-          <div class="pattern-card ${p.type === '吉格' ? 'ji' : 'xiong'}">
-            <div class="pattern-title">${p.name}<span class="pattern-meta">${p.gong} · ${p.source}</span></div>
-            <div class="pattern-text">${p.text}</div>
-            <div class="pattern-fun">${p.fun}</div>
-          </div>
-        `).join('');
+        const jiPatterns = res.patterns.filter(p => p.type === '吉格');
+        const xiongPatterns = res.patterns.filter(p => p.type === '凶格');
+        let html = '';
+        if (jiPatterns.length > 0) {
+          html += `<div class="pattern-section-title ji">吉格（${jiPatterns.length}）</div>`;
+          html += `<div class="pattern-list">` + jiPatterns.map(p => `
+            <div class="pattern-card ji">
+              <div class="pattern-title">${p.name}<span class="pattern-meta">${p.gong} · ${p.source}</span></div>
+              <div class="pattern-text">${p.text}</div>
+              <div class="pattern-fun">${p.fun}</div>
+            </div>
+          `).join('') + `</div>`;
+        }
+        if (xiongPatterns.length > 0) {
+          html += `<div class="pattern-section-title xiong">凶格（${xiongPatterns.length}）</div>`;
+          html += `<div class="pattern-list">` + xiongPatterns.map(p => `
+            <div class="pattern-card xiong">
+              <div class="pattern-title">${p.name}<span class="pattern-meta">${p.gong} · ${p.source}</span></div>
+              <div class="pattern-text">${p.text}</div>
+              <div class="pattern-fun">${p.fun}</div>
+            </div>
+          `).join('') + `</div>`;
+        }
+        plist.innerHTML = html;
       }
 
+      // 用神提示：增加九星/八门/八神详细象意
       const tlist = document.getElementById('tipList');
-      tlist.innerHTML = res.yongShen.map(t => `
-        <div class="tip-card">
-          <div class="tip-label">${t.label}<span class="tip-gong">${t.gong}</span></div>
-          <div class="tip-content">${t.content}</div>
-          <div class="tip-fun">${t.fun}</div>
-        </div>
-      `).join('');
+      tlist.innerHTML = res.yongShen.map(t => {
+        // 从content中解析出临的九星、八门、八神
+        let detailHtml = '';
+        const linMatch = t.content.match(/临(.+)$/);
+        if (linMatch) {
+          const parts = linMatch[1].split('、');
+          if (parts.length >= 3) {
+            const starName = parts[0];
+            const menName = parts[1];
+            const shenName = parts[2];
+            const starInfo = XING_XIANGYI[starName];
+            const menInfo = MEN_XIANGYI[menName];
+            const shenInfo = SHEN_XIANGYI[shenName];
+            if (starInfo) detailHtml += renderTipDetailCard('star', starName, starInfo.jx, starInfo.meaning, starInfo.fun);
+            if (menInfo) detailHtml += renderTipDetailCard('men', menName, menInfo.jx, menInfo.meaning, menInfo.fun);
+            if (shenInfo) detailHtml += renderTipDetailCard('shen', shenName, null, shenInfo.meaning, shenInfo.fun);
+          }
+        }
+        return `
+          <div class="tip-card">
+            <div class="tip-label">${t.label}<span class="tip-gong">${t.gong}</span></div>
+            <div class="tip-content">${t.content}</div>
+            <div class="tip-fun">${t.fun}</div>
+            ${detailHtml ? `<div class="tip-detail">${detailHtml}</div>` : ''}
+          </div>
+        `;
+      }).join('');
 
       // 象意页签
       renderMeanings(res.palaces);
+    }
+
+    // 渲染用神提示中的详细象意小卡片
+    function renderTipDetailCard(type, name, jx, meaning, fun) {
+      const tag = jx ? `<span class="td-tag">${jx}</span>` : '';
+      return `
+        <div class="tip-detail-card ${type}">
+          <div class="td-name">${name}${tag}</div>
+          <div class="td-meaning">${meaning}</div>
+          <div class="td-fun">${fun}</div>
+        </div>
+      `;
+    }
+
+    // ===================== 宫位详情模态框 =====================
+    function showPalaceDetail(g) {
+      if (!currentResult) return;
+      const p = currentResult.palaces[g];
+      if (!p) return;
+      const idx = gongToIdx(g);
+      const bagua = BAGUA_SYMBOL[g];
+      const dir = PALACE_DIRS[idx];
+      const dirName = PALACE_NAMES[idx];
+
+      document.getElementById('modalTitle').textContent = `${bagua} ${dir}${g}宫 · ${GONG_NAME[g]}`;
+
+      let html = '';
+
+      // 基本信息section
+      html += `<div class="modal-section">
+        <div class="modal-section-title">宫位基本信息</div>
+        <div class="modal-row">
+          <span><span class="label">宫位：</span><span class="value">${GONG_NAME[g]}${g}宫</span></span>
+          <span><span class="label">八卦：</span><span class="value">${bagua} ${dir}</span></span>
+          <span><span class="label">方向：</span><span class="value">${dirName}</span></span>
+          <span><span class="label">五行：</span><span class="value">${GONG_WX[g]}</span></span>
+          <span><span class="label">地支：</span><span class="value">${GONG_DZ[g] || '中宫无地支'}</span></span>
+        </div>
+      </div>`;
+
+      // 天盘地盘信息
+      html += `<div class="modal-section">
+        <div class="modal-section-title">天盘地盘</div>
+        <div class="modal-row">
+          <span><span class="label">八神：</span><span class="value" style="color:var(--vermilion)">${p.baShen || '—'}</span></span>
+          <span><span class="label">九星：</span><span class="value" style="color:var(--cyan)">${p.jiuXing || '—'}${p.isTianQin && p.tianQinGan ? '（寄' + p.tianQinGan + '）' : ''}</span></span>
+          <span><span class="label">八门：</span><span class="value" style="color:var(--jade)">${p.baMen || '—'}</span></span>
+        </div>
+        <div class="modal-row" style="margin-top:0.3rem">
+          <span><span class="label">天盘干：</span><span class="value" style="color:#6B3FA0">${p.tianPanGan || '—'}</span></span>
+          <span><span class="label">地盘干：</span><span class="value" style="color:#B8651C">${p.diPanGan || '—'}</span></span>
+        </div>`;
+
+      // 状态标记
+      const statusBadges = [];
+      if (p.isZhiFu) statusBadges.push('<span class="modal-badge zhi-fu">值符</span>');
+      if (p.isZhiShi) statusBadges.push('<span class="modal-badge zhi-shi">值使</span>');
+      if (p.isKongWang) statusBadges.push('<span class="modal-badge kong-wang">空亡</span>');
+      if (p.isMaXing) statusBadges.push('<span class="modal-badge ma-xing">马星</span>');
+      if (p.isTianQin) statusBadges.push('<span class="modal-badge ma-xing">天禽寄宫</span>');
+      if (statusBadges.length > 0) {
+        html += `<div class="modal-badges">${statusBadges.join('')}</div>`;
+      }
+      html += `</div>`;
+
+      // 十干克应
+      if (p.tianPanGan && p.diPanGan) {
+        const key = p.tianPanGan + p.diPanGan;
+        const ganying = GAN_KE_YING[key];
+        if (ganying) {
+          html += `<div class="modal-section">
+            <div class="modal-section-title">十干克应</div>
+            <div style="font-size:0.85rem; color:var(--text)"><span style="color:var(--vermilion); font-weight:bold">${p.tianPanGan}+${p.diPanGan}</span>：${ganying}</div>
+          </div>`;
+        }
+      }
+
+      // 星门克应
+      if (p.jiuXing && p.baMen) {
+        const key = p.jiuXing + p.baMen;
+        const xmying = XINGMEN_YING[key];
+        if (xmying) {
+          html += `<div class="modal-section">
+            <div class="modal-section-title">星门克应</div>
+            <div style="font-size:0.85rem; color:var(--text)"><span style="color:var(--vermilion); font-weight:bold">${p.jiuXing}+${p.baMen}</span>：${xmying}</div>
+          </div>`;
+        }
+      }
+
+      // 三奇到宫
+      if (['乙','丙','丁'].includes(p.tianPanGan)) {
+        const sqKey = p.tianPanGan + g;
+        const sqYing = SANQI_DAOGONG[sqKey];
+        if (sqYing) {
+          html += `<div class="modal-section">
+            <div class="modal-section-title">三奇到宫</div>
+            <div style="font-size:0.85rem; color:var(--text)">${sqYing}</div>
+          </div>`;
+        }
+      }
+
+      // 身体部位
+      const body = GONG_BODY[g];
+      if (body) {
+        html += `<div class="modal-section">
+          <div class="modal-section-title">身体对应</div>
+          <div style="font-size:0.85rem; color:var(--text)">${body}</div>
+        </div>`;
+      }
+
+      // 自然对应
+      const nature = GONG_NATURE[g];
+      if (nature) {
+        html += `<div class="modal-section">
+          <div class="modal-section-title">自然对应</div>
+          <div style="font-size:0.85rem; color:var(--text)">${nature}</div>
+        </div>`;
+      }
+
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('palaceModal').classList.add('active');
+    }
+
+    function closePalaceModal(event) {
+      if (event && event.target !== document.getElementById('palaceModal')) return;
+      document.getElementById('palaceModal').classList.remove('active');
     }
 
     function renderMeanings(palaces) {
@@ -2154,12 +2890,64 @@
       }
       if (xmySet.size === 0) xmyList.innerHTML = '<div class="empty">本盘无经典星门克应组合</div>';
       else xmyList.innerHTML = [...xmySet].map(s => `<div class="tip-card">${s}</div>`).join('');
+
+      // 八门克应（门+门，取本盘值使门与其他门组合）
+      const menYingList = document.getElementById('menYingList');
+      const menYingSet = new Set();
+      const zhiShiMen = currentResult ? currentResult.meta.zhiShiMen : '';
+      if (zhiShiMen) {
+        const zhiShiMenShort = zhiShiMen.replace('门', '');
+        for (const [key, val] of Object.entries(MEN_YING)) {
+          if (key.startsWith(zhiShiMenShort)) {
+            menYingSet.add(val);
+          }
+        }
+      }
+      if (menYingSet.size === 0) menYingList.innerHTML = '<div class="empty">本盘值使门无经典八门克应</div>';
+      else menYingList.innerHTML = [...menYingSet].map(s => `<div class="tip-card">${s}</div>`).join('');
+
+      // 三奇到宫
+      const sanQiList = document.getElementById('sanQiList');
+      const sanQiSet = new Set();
+      for (let g = 1; g <= 9; g++) {
+        if (g === 5) continue;
+        const p = palaces[g];
+        if (['乙','丙','丁'].includes(p.tianPanGan)) {
+          const sqKey = p.tianPanGan + g;
+          if (SANQI_DAOGONG[sqKey]) sanQiSet.add(SANQI_DAOGONG[sqKey]);
+        }
+      }
+      if (sanQiSet.size === 0) sanQiList.innerHTML = '<div class="empty">本盘天盘无三奇到宫克应</div>';
+      else sanQiList.innerHTML = [...sanQiSet].map(s => `<div class="tip-card">${s}</div>`).join('');
+
+      // 宫位对应
+      const gongInfoList = document.getElementById('gongInfoList');
+      let gongInfoHtml = '';
+      for (let g = 1; g <= 9; g++) {
+        const p = palaces[g];
+        const idx = gongToIdx(g);
+        gongInfoHtml += `
+          <div class="tip-card" style="cursor:pointer" onclick="showPalaceDetail(${g})">
+            <div class="tip-label">${BAGUA_SYMBOL[g]} ${GONG_NAME[g]}${g}宫<span class="tip-gong">${PALACE_DIRS[idx]} · ${PALACE_NAMES[idx]}</span></div>
+            <div class="tip-content">五行：${GONG_WX[g]} | 地支：${GONG_DZ[g] || '中宫无'} | 天盘：${p.jiuXing}、${p.baMen}、${p.baShen}、${p.tianPanGan} | 地盘：${p.diPanGan}</div>
+            <div class="tip-content" style="color:var(--muted); font-size:0.8rem">身体：${GONG_BODY[g]} | 自然：${GONG_NATURE[g]}</div>
+            <div class="tip-fun">☞ 点击查看详细</div>
+          </div>
+        `;
+      }
+      gongInfoList.innerHTML = gongInfoHtml;
     }
 
-    function switchTab(id) {
+    function switchTab(id, el) {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-      event.target.classList.add('active');
+      if (el) el.classList.add('active');
+      else {
+        // 兜底：通过id找到对应tab
+        const tabs = document.querySelectorAll('.tab');
+        const tabMap = {'tab-xing':0, 'tab-men':1, 'tab-shen':2, 'tab-ganying':3, 'tab-xingmen':4, 'tab-menying':5, 'tab-sanqi':6, 'tab-gong':7};
+        if (tabMap[id] !== undefined && tabs[tabMap[id]]) tabs[tabMap[id]].classList.add('active');
+      }
       document.getElementById(id).classList.add('active');
     }
 
